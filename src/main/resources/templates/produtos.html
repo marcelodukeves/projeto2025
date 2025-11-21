@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clube Admin - Produtos</title>
+    <link th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        h1 {
+            font-family: 'Arial Black', Gadget, sans-serif;
+            font-size: 60px;
+        }
+        .card {
+            border-radius: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #6051ee, #1cc88a);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #1cc88a, #6051ee);
+        }
+        .filter-bar {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/_header :: header}"></div>
+<div th:replace="~{fragments/_navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <!-- Mensagens -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+        </div>
+    </div>
+
+    <!-- Título -->
+    <div class="row mb-4 text-center">
+        <div class="col-12">
+            <h1>Produtos do Clube Admin</h1>
+            <p class="lead fs-4">Produtos exclusivos e ofertas especiais para nossos associados.</p>
+        </div>
+    </div>
+
+    <!-- Filtros e pesquisa -->
+    <div class="row filter-bar">
+        <div class="col-md-4 mb-2">
+            <form th:action="@{/produtos}" method="get" class="d-flex">
+                <input type="text" name="search" class="form-control" placeholder="Pesquisar produto..."
+                       th:value="${search}">
+                <button class="btn btn-primary ms-2" type="submit">🔍</button>
+            </form>
+        </div>
+        <div class="col-md-4 mb-2">
+            <form th:action="@{/produtos}" method="get">
+                <select name="category" class="form-select" th:change="this.form.submit()">
+                    <option value="">Todas as Categorias</option>
+                    <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
+                        th:selected="${cat == category}"></option>
+                </select>
+            </form>
+        </div>
+        <div class="col-md-4 mb-2 text-end">
+            <form th:action="@{/produtos}" method="get">
+                <select name="sort" class="form-select" th:change="this.form.submit()">
+                    <option value="">Ordenar por</option>
+                    <option value="priceAsc" th:selected="${sort=='priceAsc'}">Preço: menor → maior</option>
+                    <option value="priceDesc" th:selected="${sort=='priceDesc'}">Preço: maior → menor</option>
+                    <option value="nameAsc" th:selected="${sort=='nameAsc'}">Nome: A → Z</option>
+                    <option value="nameDesc" th:selected="${sort=='nameDesc'}">Nome: Z → A</option>
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <!-- Grid de produtos -->
+    <div class="row g-4">
+        <div class="col-sm-6 col-md-4 col-lg-3" th:each="prod : ${produtos}">
+            <div class="card h-100 shadow-sm">
+                <img th:src="${prod.imageUrl != null ? prod.imageUrl : 'https://via.placeholder.com/300x200'}"
+                     class="card-img-top" alt="Imagem do Produto">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title" th:text="${prod.name}">Nome do Produto</h5>
+                    <p class="card-text flex-grow-1" th:text="${prod.description}">Descrição do produto...</p>
+                    <h6 class="card-subtitle mb-2 text-muted" th:text="${#numbers.formatCurrency(prod.price)}">R$ 0,00</h6>
+
+                    <div class="d-grid gap-2 mt-2">
+                        <form th:action="@{/carrinho/adicionar/{id}(id=${prod.id})}" method="post">
+                            <button type="submit" class="btn btn-primary w-100">Adicionar ao Carrinho</button>
+                        </form>
+                        <a th:href="@{/produtos/{id}(id=${prod.id})}" class="btn btn-outline-secondary w-100">Detalhes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paginação -->
+    <div class="row mt-4">
+        <div class="col-12 d-flex justify-content-center">
+            <nav th:if="${produtos.hasPrevious() or produtos.hasNext()}">
+                <ul class="pagination">
+                    <li class="page-item" th:classappend="${!produtos.hasPrevious()} ? 'disabled'">
+                        <a class="page-link" th:href="@{/produtos(page=${produtos.number-1}, search=${search}, category=${category}, sort=${sort})}">Anterior</a>
+                    </li>
+                    <li class="page-item disabled">
+                        <span class="page-link">Página <span th:text="${produtos.number+1}"></span> de <span th:text="${produtos.totalPages}"></span></span>
+                    </li>
+                    <li class="page-item" th:classappend="${!produtos.hasNext()} ? 'disabled'">
+                        <a class="page-link" th:href="@{/produtos(page=${produtos.number+1}, search=${search}, category=${category}, sort=${sort})}">Próxima</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/_footer :: footer}"></div>
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

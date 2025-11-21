@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clube Admin</title>
+
+    <link th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}" rel="stylesheet">
+
+    <style>
+        h1{
+          font-family: 'Arial Black', Gadget, sans-serif;
+          font-size: 100px;
+        }
+        .rounded-banner{
+          border-radius: 15px;
+        }
+        .card-img-top {
+          object-fit: cover;
+          height: 150px;
+        }
+        .callcenter{
+          border-radius: 50%;
+          background-size: cover;
+          background-position: center;
+          width: 150px;
+          height: 150px;
+          margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header e Navbar -->
+<div th:replace="~{fragments/_header :: header}"></div>
+<div th:replace="~{fragments/_navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <!-- Banner principal -->
+    <div class="mb-5 rounded-banner" th:style="|background: url('@{/imagens/banner.jpg}') no-repeat center; background-size: cover; height: 300px;|"></div>
+
+    <div class="row mb-5">
+        <!-- Produtos -->
+        <div class="col-8">
+            <h2 class="mb-3">Principais Produtos do Clube Admin</h2>
+            <h5 class="mb-4">Válido até o mês de Dezembro/2025</h5>
+            <div class="row g-4">
+
+                <div class="col-4">
+                    <div class="card h-100 shadow-sm d-flex flex-column">
+                        <img th:src="@{/imagens/prod1.png}" class="card-img-top" alt="Camisa">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Camisa</h5>
+                            <p class="card-text flex-grow-1">Produtos Originais Premium.</p>
+                            <a th:href="@{/produtos}" class="btn btn-primary mt-auto">Ver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-4">
+                    <div class="card h-100 shadow-sm d-flex flex-column">
+                        <img th:src="@{/imagens/prod2.png}" class="card-img-top" alt="Bonés">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Bonés</h5>
+                            <p class="card-text flex-grow-1">Produtos Originais Premium.</p>
+                            <a th:href="@{/produtos}" class="btn btn-primary mt-auto">Ver</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-4">
+                    <div class="card h-100 shadow-sm d-flex flex-column">
+                        <img th:src="@{/imagens/prod3.png}" class="card-img-top" alt="Mochila">
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">Mochila</h5>
+                            <p class="card-text flex-grow-1">Produtos Originais Premium.</p>
+                            <a th:href="@{/produtos}" class="btn btn-primary mt-auto">Ver</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Agendamento / Contato -->
+        <div class="col-4 bg-light p-4 rounded-5 border text-center">
+            <h4>Agende um Horário</h4>
+            <p>Estamos prontos para atendê-lo!</p>
+            <div class="callcenter" th:style="|background: url('@{/imagens/callcenter.jpg}') no-repeat center; background-size: cover;|"></div>
+            <p class="mt-3">Clique abaixo para entrar em contato conosco.</p>
+            <a th:href="@{/contacto}" class="btn btn-success btn-lg shadow">
+                Entrar em Contato
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div th:replace="~{fragments/_footer :: footer}"></div>
+
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

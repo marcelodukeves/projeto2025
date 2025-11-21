@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<!-- Navbar Fragment -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark" th:fragment="navbar">
+    <div class="container-fluid">
+        <!-- Logo à esquerda -->
+        <a class="navbar-brand d-flex align-items-center" th:href="@{/home}">
+            <img th:src="@{/imagens/logo.png}" alt="Logo" width="60" height="60" class="d-inline-block align-top me-2">
+            <span>Clube Admin</span>
+        </a>
+
+        <!-- Botão para mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/home}">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/sobre-nos}">Quem Somos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/atividades}">Atividades</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/contato}">Contato</a>
+                </li>
+
+                <li class="nav-item dropdown" sec:authorize="hasRole('ADMIN')">
+                    <a class="nav-link dropdown-toggle text-success" href="#" id="adminMenu" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        Painel Admin
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="adminMenu">
+                        <li><a class="dropdown-item" th:href="@{/admin/membros}">Gerenciar Membros</a></li>
+                        <li><a class="dropdown-item" th:href="@{/admin/atividades}">Gerenciar Atividades</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" th:href="@{/admin/relatorios}">Ver Relatórios</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <!-- Logout -->
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <form th:action="@{/logout}" method="post" class="d-flex">
+                        <button class="nav-link btn btn-link text-decoration-none" type="submit">Sair</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

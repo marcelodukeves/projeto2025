@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Relatórios de Atividades</title>
+  <link th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .chart-container {
+        position: relative;
+        min-height: 300px;
+        width: 100%;
+    }
+    .nav-pills .nav-link {
+        margin-bottom: 5px;
+    }
+    .tab-content {
+        min-height: 350px;
+    }
+  </style>
+</head>
+<body>
+
+<div th:replace="~{fragments/_header :: header}"></div>
+<div th:replace="~{fragments/_navbar :: navbar}"></div>
+
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12 text-center">
+      <h2>Relatórios de Participações</h2>
+      <p class="text-muted">Visualize estatísticas por atividade, período ou dia.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Menu lateral -->
+    <div class="col-md-3 mb-3">
+      <div class="nav flex-column nav-pills border rounded p-2" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+        <button class="nav-link active" id="v-pills-atividade-tab" data-bs-toggle="pill" data-bs-target="#v-pills-atividade" type="button" role="tab">Por Atividade</button>
+        <button class="nav-link" id="v-pills-ano-tab" data-bs-toggle="pill" data-bs-target="#v-pills-ano" type="button" role="tab">Por Ano</button>
+        <button class="nav-link" id="v-pills-mes-tab" data-bs-toggle="pill" data-bs-target="#v-pills-mes" type="button" role="tab">Por Mês</button>
+        <button class="nav-link" id="v-pills-trimestre-tab" data-bs-toggle="pill" data-bs-target="#v-pills-trimestre" type="button" role="tab">Por Trimestre</button>
+        <button class="nav-link" id="v-pills-semestre-tab" data-bs-toggle="pill" data-bs-target="#v-pills-semestre" type="button" role="tab">Por Semestre</button>
+        <button class="nav-link" id="v-pills-dia-tab" data-bs-toggle="pill" data-bs-target="#v-pills-dia" type="button" role="tab">Por Dia (Tabela)</button>
+      </div>
+    </div>
+
+    <!-- Conteúdo dos relatórios -->
+    <div class="col-md-9 border rounded p-3">
+      <div class="tab-content" id="v-pills-tabContent">
+        
+        <!-- Por Atividade -->
+        <div class="tab-pane fade show active" id="v-pills-atividade" role="tabpanel">
+          <div class="chart-container">
+            <canvas id="chartAtividade"></canvas>
+          </div>
+        </div>
+
+        <!-- Por Ano -->
+        <div class="tab-pane fade" id="v-pills-ano" role="tabpanel">
+          <div class="chart-container">
+            <canvas id="chartAno"></canvas>
+          </div>
+        </div>
+
+        <!-- Por Mês -->
+        <div class="tab-pane fade" id="v-pills-mes" role="tabpanel">
+          <div class="chart-container">
+            <canvas id="chartMes"></canvas>
+          </div>
+        </div>
+
+        <!-- Por Trimestre -->
+        <div class="tab-pane fade" id="v-pills-trimestre" role="tabpanel">
+          <div class="chart-container">
+            <canvas id="chartTrimestre"></canvas>
+          </div>
+        </div>
+
+        <!-- Por Semestre -->
+        <div class="tab-pane fade" id="v-pills-semestre" role="tabpanel">
+          <div class="chart-container">
+            <canvas id="chartSemestre"></canvas>
+          </div>
+        </div>
+
+        <!-- Por Dia (Tabela) -->
+        <div class="tab-pane fade" id="v-pills-dia" role="tabpanel">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Atividade</th>
+                <th>Participações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="item : ${dailyReport}">
+                <td th:text="${item.date}">01/01/2025</td>
+                <td th:text="${item.activity}">Futebol</td>
+                <td th:text="${item.count}">15</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div th:replace="~{fragments/_footer :: footer}"></div>
+
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+
+<script>
+  // Exemplo de dados para gráficos
+  const chartData = {
+    atividade: {labels: ['Futebol', 'Vôlei', 'Natação'], data: [12, 19, 7]},
+    ano: {labels: ['2023','2024','2025'], data: [50, 70, 90]},
+    mes: {labels: ['Jan','Fev','Mar'], data: [10, 20, 30]},
+    trimestre: {labels: ['T1','T2','T3','T4'], data: [25, 30, 20, 15]},
+    semestre: {labels: ['S1','S2'], data: [40, 60]}
+  };
+
+  const createChart = (ctxId, type, labels, data) => {
+    const ctx = document.getElementById(ctxId).getContext('2d');
+    new Chart(ctx, {
+      type: type,
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'Participações',
+          data: data,
+          backgroundColor: '#6051ee'
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true }
+        }
+      }
+    });
+  };
+
+  createChart('chartAtividade', 'bar', chartData.atividade.labels, chartData.atividade.data);
+  createChart('chartAno', 'line', chartData.ano.labels, chartData.ano.data);
+  createChart('chartMes', 'bar', chartData.mes.labels, chartData.mes.data);
+  createChart('chartTrimestre', 'bar', chartData.trimestre.labels, chartData.trimestre.data);
+  createChart('chartSemestre', 'bar', chartData.semestre.labels, chartData.semestre.data);
+</script>
+
+</body>
+</html>

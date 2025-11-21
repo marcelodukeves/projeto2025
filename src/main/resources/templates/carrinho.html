@@ -1,0 +1,52 @@
+<div class="cart-card mt-4 p-3 bg-white rounded-4 shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-primary text-white">
+        <tr>
+          <th>Produto</th>
+          <th>Preço Unitário</th>
+          <th>Quantidade</th>
+          <th>Subtotal</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Exemplo de item, replicar para cada produto -->
+        <tr>
+          <td>Produto Exemplo</td>
+          <td>R$ 49,90</td>
+          <td>2</td>
+          <td>R$ 99,80</td>
+          <td>
+            <button class="btn btn-danger btn-sm btn-remove">
+              <i class="bi bi-trash3"></i> Remover
+            </button>
+          </td>
+        </tr>
+        <tr>
+          <td>Outro Produto</td>
+          <td>R$ 29,90</td>
+          <td>1</td>
+          <td>R$ 29,90</td>
+          <td>
+            <button class="btn btn-danger btn-sm btn-remove">
+              <i class="bi bi-trash3"></i> Remover
+            </button>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot class="fw-bold">
+        <tr>
+          <td colspan="3" class="text-end">Total:</td>
+          <td colspan="2">R$ 129,70</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="text-end mt-4">
+    <button class="btn btn-success btn-lg btn-checkout w-100">
+      Finalizar Compra 🛍️
+    </button>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clube Admin - Mensagens</title>
+
+  <!-- Bootstrap CSS local -->
+  <link th:href="@{/bootstrap-5.3.8-dist/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header e Navbar -->
+<div th:replace="~{fragments/_header :: header}"></div>
+<div th:replace="~{fragments/_navbar :: navbar}"></div>
+
+<!-- Conteúdo Principal -->
+<div class="container mt-5">
+  <div class="row">
+    <div class="col-12">
+      <h2 class="mb-4 text-center">Caixa de Entrada - Mensagens de Contato</h2>
+
+      <!-- Mensagens vazias -->
+      <div th:if="${mensagens.empty}" class="alert alert-info text-center">
+        Nenhuma mensagem recebida ainda.
+      </div>
+
+      <!-- Lista de mensagens -->
+      <div th:unless="${mensagens.empty}" class="card shadow-sm">
+        <div class="card-body">
+          <table class="table table-hover align-middle">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Usuário (Email)</th>
+                <th>Mensagem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="msg : ${mensagens}">
+                <td th:text="${msg.id}">1</td>
+                <td th:text="${#temporals.format(msg.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2025 12:00</td>
+                <td th:text="${msg.user != null ? msg.user.email : 'Anônimo'}">usuario@email.com</td>
+                <td th:text="${msg.message}">Conteúdo da mensagem...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div th:replace="~{fragments/_footer :: footer}"></div>
+
+<!-- Bootstrap JS local -->
+<script th:src="@{/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
